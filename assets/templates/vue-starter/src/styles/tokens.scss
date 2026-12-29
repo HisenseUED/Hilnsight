@@ -1,0 +1,83 @@
+// Pangea Design Token —— 业务自定义变量（--ads-*）
+// 事实源：skill references/theme/design-tokens.md
+// 组件只引用这些变量，不写裸 hex。
+
+:root {
+  /* 品牌色 */
+  --ads-primary: #00aaa6;
+  --ads-primary-hover: #22bbb3;
+  --ads-primary-active: #009093;
+  // 主色浅底：主色 8% + 透明叠加（对标 pangea color-mix(in oklab, teal-600 8%, transparent)）
+  --ads-primary-bg: color-mix(in oklab, var(--ads-primary) 8%, transparent);
+  --ads-primary-border: #79ddd1; // primary-3，用于浅色描边（按钮/标签/胶囊）
+  --ads-on-primary: #ffffff; // 主色/深色块上的反白文字
+
+  /* 功能色 */
+  --ads-success: #00b42a;
+  --ads-success-bg: #e8ffea;
+  --ads-warning: #ff7d00;
+  --ads-warning-bg: #fff7e8;
+  --ads-danger: #f53f3f;
+  --ads-danger-bg: #ffece8;
+  --ads-info: #165dff;
+  --ads-info-bg: #e8f3ff;
+
+  /* 文字 */
+  --ads-text-1: #1d2129;
+  --ads-text-2: #4e5969;
+  --ads-text-3: #86909c;
+  --ads-text-4: #c9cdd4;
+
+  /* 边框 / 填充 */
+  --ads-border-1: #f2f3f5;
+  --ads-border-2: #e5e6eb;
+  --ads-border-3: #c9cdd4;
+  --ads-fill-1: #f7f8fa;
+  --ads-fill-2: #f2f3f5;
+  --ads-fill-3: #c9cdd4;
+  --ads-bg-white: #ffffff;
+  --ads-bg-page: #f7f8fa;
+
+  /* 品牌 logo 渐变（蓝 → 青），用于「H」标记 */
+  --ads-brand-gradient: linear-gradient(135deg, #165dff 0%, #00aaa6 100%);
+
+  /* 圆角（对照 shadcn 偏大：控件 6 / 卡片 12 / 全圆）*/
+  --ads-radius-base: 6px; // 按钮、输入框（原 4）
+  --ads-radius-card: 12px; // 卡片、面板、消息气泡（原 8）
+  --ads-radius-pill: 9999px;
+
+  /* 遮罩（抽屉/弹层背后的半透明黑） */
+  --ads-mask: rgba(0, 0, 0, 0.4);
+
+  /* 悬浮/按压的半透明黑叠底（深色底上的 hover/active 反馈，纯黑半透明为允许例外） */
+  --ads-overlay-hover: rgba(0, 0, 0, 0.04);
+  --ads-overlay-hover-strong: rgba(0, 0, 0, 0.06);
+
+  /* 语法高亮色板（SQL 只读展示用；语义色板，组件内引用这些变量而非写死 hex） */
+  --ads-syntax-keyword: #165dff; // 关键字（蓝，= info）
+  --ads-syntax-func: #722ed1; // 函数（紫）
+  --ads-syntax-string: #00b42a; // 字符串（绿，= success）
+  --ads-syntax-number: #ff7d00; // 数字（橙，= warning）
+
+  /* 深橙警示（比 warning 更深的文字 + 其浅底，用于侧栏次级提示标签） */
+  --ads-warning-dark: #d25f00;
+  --ads-warning-dark-bg: #fdf3e9;
+
+  /* 阴影（更扩散、更柔和；rgba 纯黑半透明为允许的唯一例外）
+     做法对照 shadcn：加大 blur、略降不透明度，层次更软 */
+  --ads-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.06); // 比 shadow-1 更小的轻阴影
+  --ads-shadow-1: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ads-shadow-2: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --ads-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --ads-shadow-inset-left: -6px 0 8px -6px rgba(0, 0, 0, 0.12); // 左侧分隔投影
+
+  /* 一轮对话的间距契约 */
+  --ads-gap-turn: 20px; // 消息块之间
+  --ads-gap-identity: 8px; // 身份到执行过程
+  --ads-gap-exec: 20px; // 执行过程到正文
+  --ads-gap-inner: 8px; // 用户消息内部
+
+  /* 字体（PingFang SC 优先，与设计规范一致） */
+  --ads-font-family: 'PingFang SC', 'Nunito Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}

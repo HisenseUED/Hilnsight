@@ -1,0 +1,406 @@
+// 管理中心共享样式。所有颜色基于 --ads-* / --el-* token 派生（color-mix），不写裸 hex。
+.admin-root {
+  // 原型 brand-soft / 浅青派生（基于 token，不写裸 hex）
+  --admin-brand-soft: color-mix(in oklab, var(--ads-primary) 12%, var(--ads-bg-white));
+  --admin-brand-dark: var(--ads-primary-active);
+  --admin-th-bg: color-mix(in oklab, var(--ads-primary) 7%, var(--ads-bg-white));
+  --admin-row-hover: color-mix(in oklab, var(--ads-primary) 4%, var(--ads-bg-white));
+  --admin-line: var(--ads-border-2);
+  --admin-surface-2: var(--ads-fill-1);
+  --admin-blue: var(--ads-info);
+  --admin-blue-bg: var(--ads-info-bg);
+  --admin-warn-text: var(--ads-warning);
+}
+
+// —— 页头 ——
+.admin-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.admin-page-head h1 {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ads-text-1);
+}
+.admin-page-head p {
+  margin-top: 5px;
+  color: var(--ads-text-3);
+  font-size: 12px;
+}
+
+// —— 工具栏 ——
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.admin-toolbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.admin-count {
+  color: var(--ads-text-3);
+  font-size: 12px;
+}
+
+// 刷新：品牌色图标按钮（无边框，hover 仅变灰底、icon 始终品牌色；与筛选项等高 32px）
+.admin-refresh-btn.el-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ads-primary);
+  border: none;
+  background: transparent;
+  // 覆盖 Element 默认 hover 文字色，保证 hover 时 icon 不变色
+  --el-button-hover-text-color: var(--ads-primary);
+}
+.admin-refresh-btn.el-button:hover {
+  color: var(--ads-primary);
+  background: var(--ads-fill-2); // hover 仅灰底
+}
+.admin-refresh-btn.el-button:hover .arco-icon,
+.admin-refresh-btn.el-button .arco-icon {
+  color: var(--ads-primary); // icon 始终品牌色
+  font-size: 16px;
+}
+
+// —— 卡片 ——
+.admin-card {
+  background: var(--ads-bg-white);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--ads-radius-card); // 12px 规范卡片圆角
+  overflow: hidden;
+}
+
+// —— 信息横幅（全局提示）：默认蓝底、文字 text-1、图标与文字上下居中 ——
+.admin-banner {
+  display: flex;
+  align-items: center; // 文字 / 图标上下居中
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--ads-info);
+  border-radius: 8px;
+  background: var(--ads-info-bg); // 默认蓝色底
+  color: var(--ads-text-1); // 文字 text-1
+  font-size: 13px;
+  line-height: 1.5;
+}
+.admin-banner.warn {
+  border-color: var(--ads-warning);
+  background: var(--ads-warning-bg);
+}
+.admin-banner.ok {
+  border-color: var(--ads-success);
+  background: var(--ads-success-bg);
+}
+// 横幅图标：Arco SVG，颜色随横幅语义
+.admin-banner .bi {
+  flex: none;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ads-info); // 默认蓝
+}
+.admin-banner.warn .bi {
+  color: var(--ads-warning);
+}
+.admin-banner.ok .bi {
+  color: var(--ads-success);
+}
+
+// —— 自定义 tag（表格里的小标签）——
+.admin-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ads-radius-base);
+  background: var(--ads-fill-2);
+  color: var(--ads-text-2);
+  font-size: 12px;
+  margin: 2px 3px 2px 0;
+}
+.admin-tag.brand {
+  background: var(--admin-brand-soft);
+  color: var(--admin-brand-dark);
+}
+.admin-tag.blue {
+  background: var(--admin-blue-bg);
+  color: var(--admin-blue);
+}
+
+// —— 表格（对齐 UI 规范：14px/22 正文，表头 fill-2 底 text-1）——
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 22px;
+}
+.admin-table th {
+  background: var(--ads-fill-2); // 规范表头底 fill-2
+  color: var(--ads-text-1); // 规范表头文字 text-1
+  text-align: left;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--admin-line);
+}
+.admin-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ads-border-1);
+  color: var(--ads-text-1); // 规范正文 text-1
+}
+.admin-table tbody tr:hover td {
+  background: var(--admin-row-hover);
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.admin-table .table-wrap,
+.admin-table-wrap {
+  overflow: auto;
+}
+// 表格外框统一圆角 4px（全局表格规范；覆盖 .admin-card 的 12px）
+.admin-card.admin-table-wrap {
+  border-radius: 4px;
+}
+.name-cell b {
+  display: block;
+  color: var(--ads-text-1);
+  font-size: 14px;
+  font-weight: 500;
+}
+.name-cell small {
+  font-size: 12px;
+  color: var(--ads-text-3);
+}
+.admin-table code {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 13px;
+}
+
+// 纯文字多值单元格：允许换行，限制最大宽度避免撑爆
+.admin-table td.cell-text {
+  white-space: normal;
+  max-width: 220px;
+  color: var(--ads-text-1);
+}
+
+// 行内操作链接：默认品牌色，警示/删除用 red
+.admin-link {
+  border: 0;
+  background: none;
+  color: var(--ads-primary); // 操作按钮默认品牌色
+  font-size: 13px;
+  padding: 3px 6px;
+  cursor: pointer;
+  border-radius: var(--ads-radius-base);
+  transition: background 0.15s, color 0.15s;
+}
+.admin-link:hover {
+  background: var(--ads-primary-bg);
+}
+.admin-link.warn,
+.admin-link.danger {
+  color: var(--ads-danger); // 警示 / 删除统一 red
+}
+.admin-link.warn:hover,
+.admin-link.danger:hover {
+  background: var(--ads-danger-bg);
+}
+
+// —— 操作固定列（sticky right）——
+// th/td 加 .admin-col-op：钉在表格最右侧，横向滚动时位置不变，固定宽 100px
+.admin-table th.admin-col-op,
+.admin-table td.admin-col-op {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  width: 100px;
+  min-width: 100px;
+  max-width: 100px;
+  background: var(--ads-bg-white);
+  box-shadow: var(--ads-shadow-inset-left); // 左侧轻微阴影分隔
+}
+.admin-table th.admin-col-op {
+  background: var(--ads-fill-2); // 表头底对齐其它 th
+}
+// 行 hover / 命中行 时固定列底色跟随，避免穿透
+.admin-table tbody tr:hover td.admin-col-op {
+  background: var(--admin-row-hover);
+}
+// 操作列内部：按钮换行排列、在 100px 内自适应
+.admin-col-op .admin-op-group {
+  display: flex;
+  align-items: center;
+  gap: 2px 4px;
+  flex-wrap: wrap;
+}
+// 操作列内按钮：紧凑内边距，适配窄固定列
+.admin-col-op .admin-link {
+  padding: 2px 4px;
+}
+
+.admin-empty {
+  padding: 60px;
+  text-align: center;
+  color: var(--ads-text-3);
+}
+
+// —— Tabs（子页签）——
+.admin-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--admin-line);
+  margin-bottom: 18px;
+}
+.admin-tab {
+  padding: 11px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ads-text-3);
+  font-size: 13px;
+  cursor: pointer;
+}
+.admin-tab:hover {
+  color: var(--ads-text-1);
+}
+.admin-tab.active {
+  color: var(--admin-brand-dark);
+  border-bottom-color: var(--ads-primary);
+  font-weight: 600;
+}
+
+// —— 子页头（带返回按钮）——
+.admin-subhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.admin-subhead h1 {
+  font-size: 19px;
+  margin: 0;
+  color: var(--ads-text-1);
+}
+.admin-subhead p {
+  margin-top: 4px;
+  color: var(--ads-text-3);
+  font-size: 12px;
+}
+
+// —— 表单网格 ——
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.admin-field.full {
+  grid-column: 1 / -1;
+}
+.admin-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ads-text-2);
+  font-size: 12px;
+}
+.admin-field .req {
+  color: var(--ads-danger);
+}
+.admin-field .hint {
+  margin-top: 5px;
+  color: var(--ads-text-3);
+  font-size: 12px;
+}
+
+// —— 权限 chips 网格 ——
+.perm-grid {
+  // 选项按内容宽度排成一排，间隔 12px；一排放不开自动换行
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.perm-item {
+  display: flex;
+  flex: 0 0 auto; // 宽度随内容，不拉伸
+  max-width: 100%; // 极窄时不超出容器，文案省略
+  align-items: center;
+  flex-wrap: nowrap; // 左右布局，不换行堆叠
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ads-text-2);
+  transition: 0.16s;
+  user-select: none;
+}
+// 复选框固定在左、不压缩
+.perm-item .el-checkbox {
+  flex: none;
+  margin-right: 0;
+}
+// 文案在右，超出一行 … 省略
+.perm-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.perm-item:hover {
+  border-color: var(--ads-primary);
+  background: var(--admin-brand-soft);
+  color: var(--admin-brand-dark);
+}
+.perm-item.checked {
+  border-color: var(--ads-primary);
+  background: var(--admin-brand-soft);
+  color: var(--admin-brand-dark);
+  font-weight: 500;
+}
+
+// —— 概览卡片 ——
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.summary-card {
+  padding: 14px;
+  border: 1px solid var(--admin-line);
+  border-radius: 9px;
+  background: var(--ads-bg-white);
+}
+.summary-card span {
+  font-size: 12px;
+  color: var(--ads-text-3);
+}
+.summary-card b {
+  display: block;
+  margin-top: 3px;
+  font-size: 20px;
+  color: var(--ads-text-1);
+}
+
+@media (max-width: 1050px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-field.full {
+    grid-column: 1;
+  }
+}

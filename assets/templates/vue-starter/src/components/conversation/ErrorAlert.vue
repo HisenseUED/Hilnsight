@@ -1,0 +1,152 @@
+<script setup lang="ts">
+// 前端报错兜底条（7.2.9）：对话区底部、输入框上方，与推荐问题同一列宽（800px）。
+// 事实源：Figma ztkkEdbTAVXBO1jeYUV50C node 216:30311（PC端/问答/网络中断或服务异常导致报错 → Alert）。
+import type { ErrorFallback } from '@/data/errorFallback'
+import { useI18n } from '@/i18n'
+
+defineProps<{ error: ErrorFallback }>()
+const emit = defineEmits<{
+  (e: 'retry'): void
+  (e: 'dismiss'): void
+  (e: 'contact-admin'): void
+  (e: 'relogin'): void
+}>()
+
+const { t } = useI18n()
+
+// 主操作按钮：按场景的 action 决定文案与行为（重新发送问题 / 联系管理员 / 重新登录）
+function onPrimary(error: ErrorFallback) {
+  if (error.action === 'contact-admin') emit('contact-admin')
+  else if (error.action === 'relogin') emit('relogin')
+  else emit('retry')
+}
+</script>
+
+<template>
+  <div class="error-alert" role="alert">
+    <div class="error-alert__row">
+      <div class="error-alert__main">
+        <!-- Figma 216:30313 Icon：警示三角（warning-6 #FF7D00），内联 SVG 以便随 currentColor 取色 -->
+        <svg class="error-alert__icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M9.99151 1.65509C10.4337 1.65509 10.8684 1.77261 11.2505 1.99526C11.6316 2.21738 11.9472 2.53626 12.1652 2.91973L18.8302 14.5831L18.9075 14.728C19.0765 15.0708 19.1645 15.4487 19.1647 15.8323C19.1648 16.2709 19.0501 16.7024 18.831 17.0823C18.6119 17.4623 18.296 17.7774 17.9163 17.997C17.5366 18.2166 17.1057 18.3327 16.6671 18.3331H3.33299C2.89494 18.3357 2.46389 18.2233 2.08299 18.0068C1.6998 17.789 1.38059 17.4736 1.15851 17.0929C0.936531 16.7123 0.819312 16.2795 0.818337 15.8388C0.81738 15.3992 0.932704 14.9674 1.152 14.5864L7.81785 2.91973C8.03584 2.53613 8.35213 2.21741 8.73338 1.99526C9.11539 1.7727 9.5494 1.65511 9.99151 1.65509ZM9.99151 3.32175C9.84427 3.32178 9.69965 3.3608 9.57241 3.43487C9.44504 3.50909 9.3391 3.61587 9.26642 3.74412L9.2656 3.74656L2.59894 15.4132L2.59649 15.4165C2.52303 15.5437 2.48468 15.6887 2.485 15.8356C2.48539 15.9823 2.52428 16.1263 2.59812 16.2531C2.67215 16.38 2.77882 16.4856 2.90655 16.5582C3.03419 16.6308 3.17887 16.6678 3.32566 16.6665H16.6655C16.8117 16.6663 16.9556 16.6281 17.0822 16.555C17.2086 16.4818 17.3135 16.3763 17.3865 16.2498C17.4596 16.1232 17.4981 15.9793 17.498 15.8331C17.498 15.6869 17.4596 15.5431 17.3865 15.4165L17.3849 15.4132L10.7182 3.74656L10.7166 3.74412C10.6439 3.61593 10.5387 3.50907 10.4114 3.43487C10.2841 3.36066 10.1389 3.32175 9.99151 3.32175ZM10.0086 13.3331C10.4687 13.3333 10.8418 13.7064 10.8419 14.1665C10.8419 14.6266 10.4687 14.9997 10.0086 14.9998H9.99965C9.53957 14.9996 9.16632 14.6266 9.16632 14.1665C9.16642 13.7064 9.53964 13.3333 9.99965 13.3331H10.0086ZM9.16632 10.8331V7.49981C9.16642 7.03978 9.53964 6.66667 9.99965 6.66648C10.4598 6.66648 10.8329 7.03966 10.833 7.49981V10.8331C10.833 11.2934 10.4599 11.6665 9.99965 11.6665C9.53957 11.6663 9.16632 11.2933 9.16632 10.8331Z" />
+        </svg>
+        <div class="error-alert__texts">
+          <p class="error-alert__title">{{ error.message }}</p>
+          <p class="error-alert__desc" :title="`${error.code} | Trace ID: ${error.traceId}`">
+            {{ error.code }}｜Trace ID: {{ error.traceId }}
+          </p>
+        </div>
+      </div>
+      <div class="error-alert__buttons">
+        <button type="button" class="error-alert__btn error-alert__btn--secondary" @click="emit('dismiss')">
+          {{ t('error.cancel') }}
+        </button>
+        <button type="button" class="error-alert__btn error-alert__btn--primary" @click="onPrimary(error)">
+          {{ t(`error.action.${error.action}`) }}
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+/* 取色/结构对齐 Figma Alert：警示浅底 + 1px 深一档描边，icon + 标题/描述 + 右侧按钮组 */
+.error-alert {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  // 文字部分显示在输入框上方；整条向下延伸 26px 钻进输入框后面
+  //（输入框 z-index 更高，压住本条底部 26px）
+  margin-bottom: -26px;
+  // 底部补足被遮住的 26px，保证文字/按钮不被输入框压到
+  padding: 12px 14px 38px;
+  background: var(--ads-warning-bg); // warning-1 #FFF7E8
+  border-radius: 12px 12px 0 0; // 仅上方圆角（下方被输入框遮住）
+}
+
+.error-alert__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.error-alert__main {
+  display: flex;
+  flex: 1;
+  min-width: 240px;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.error-alert__icon {
+  flex: none;
+  color: var(--ads-warning); // warning-6 #FF7D00（顶部对齐，与 Figma 一致）
+}
+
+.error-alert__texts {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error-alert__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--ads-text-1);
+}
+
+.error-alert__desc {
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ads-text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis; // 错误码｜Trace ID 超出一行用 … 省略
+}
+
+.error-alert__buttons {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.error-alert__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.error-alert__btn--secondary {
+  color: var(--ads-text-1);
+  background: transparent;
+
+  &:hover {
+    background: var(--ads-overlay-hover);
+  }
+}
+
+.error-alert__btn--primary {
+  color: var(--ads-on-primary);
+  background: var(--ads-text-1); // 深色主按钮，对齐 Figma「重试」底色 #1D2129
+
+  &:hover {
+    background: var(--ads-text-2);
+  }
+}
+</style>

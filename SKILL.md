@@ -1,5 +1,5 @@
 ---
-name: hilnsight-prototype
+name: hilnsight
 description: "⚠️ 硬约束（最高优先级）：任何「生成/新建海外投放助手界面」的需求，必须先输出「界面架构需求文档」并经用户明确确认，确认后的下一轮才写代码；禁止同一轮里既出需求文档又动工程。本 skill 是「海外投放助手」智能体产品的前端界面原型参考，产出可直接给前端照抄样式的可运行工程。技术栈固定为 Vite + Vue 3 + TypeScript + Element Plus + ECharts（vue-echarts），品牌视觉保留 Pangea Design Token（主色 #00AAA6）并映射到 Element Plus 的 --el-* CSS 变量。当用户要构建海外投放助手 / 广告投放 AI 助手 / Google·Meta·TikTok Ads 投放诊断·优化·素材生成的对话式界面，或提到沉浸式工作台、对话流、执行过程 L1/L2/L3、动作 Badge、澄清表单、确认卡片、产物面板、对话内 ECharts 图表产物（投放趋势/转化漏斗/地域/花费占比），或用 Vue3 + Element Plus + ECharts 写该助手前端时使用。覆盖需求规格化、四层信息模型、Element Plus←Pangea 主题映射、ECharts 主题绑定、组件体系与质量门禁。"
 ---
 

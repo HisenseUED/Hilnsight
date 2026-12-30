@@ -1,4 +1,4 @@
-# hilnsight-prototype
+# hilnsight
 
 「海外投放助手」智能体产品的前端界面原型 skill（Vite + Vue 3 + TypeScript + Element Plus + ECharts），品牌视觉沿用 Pangea Design Token。
 
@@ -7,7 +7,7 @@
 
 ## 安装
 
-把本仓库克隆到 `<工作区>/.kiro/skills/hilnsight-prototype/`（目录名需为 `hilnsight-prototype`）。
+把本仓库克隆到 `<工作区>/.kiro/skills/hilnsight/`（目录名需为 `hilnsight`）。
 
 ## 版本管理
 
